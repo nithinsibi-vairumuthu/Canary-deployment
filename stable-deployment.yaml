@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eks-demo-stable
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: eks-demo
+      version: stable
+  template:
+    metadata:
+      labels:
+        app: eks-demo
+        version: stable
+    spec:
+      containers:
+      - name: eks-demo
+        image: 730335674713.dkr.ecr.ap-south-1.amazonaws.com/prod-app:IMAGE_PLACEHOLDER
